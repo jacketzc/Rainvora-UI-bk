@@ -1,0 +1,76 @@
+@container win (max-width:1000px){
+ .titlebar nav button{padding:0 6px}.status .hide-small{display:none}
+ .titlebar .ws-title{max-width:27%}.side{width:min(var(--sw),26cqw)}
+}
+@container win (max-width:805px){
+ .titlebar .review{font-size:0;gap:0;padding:0 4px}.titlebar .sep{display:none}
+ .titlebar nav button:nth-last-child(1),.titlebar nav button:nth-last-child(2){display:none}
+ .rail{flex-basis:36px;padding-left:4px}.side{padding-left:5px;padding-right:5px}.sidehead{gap:0}.sidehead button.ico{width:23px}
+ .sidehead b{font-size:12px}.side .toolrow{min-height:36px}.rail button{width:30px}
+ .tab{max-width:155px;min-width:90px}.tabstrip .sep,.tabstrip .homekey{display:none}
+ .status{gap:2px}.titlebar .ws-title{max-width:29%}.status button{font-size:11.5px}
+}
+@container win (max-width:650px){
+ .titlebar nav button:nth-child(n+2){display:none}.titlebar .ws-title{left:42%;max-width:40%}.titlebar .actions button.ico{width:25px}
+ .rail{padding-left:2px;flex-basis:33px}.rail button{height:31px}.side{min-width:156px}
+ .sidehead .ico:nth-of-type(n+3){display:none}.status button[data-a^=settings]{display:none}.status .statleft{flex:1}
+ .panes.n2,.panes.n3,.panes.n4{display:flex;flex-direction:column}.panes .pane{flex:1}.pdivider{display:none}
+ .tabstrip button{width:22px}.tabstrip .compact{width:15px}
+}
+@container win (max-width:540px){
+ .frame{position:relative}.side{width:min(220px,70%);max-width:none;position:absolute;top:0;bottom:0;left:39px;z-index:30;box-shadow:var(--shadow);border:1px solid var(--rim)}
+ .titlebar .actions button[data-a=mini],.titlebar .actions button[data-a=maxwin]{display:none}
+ .titlebar .ws-title{max-width:48%;left:43%}.titlebar button{padding:0 5px}
+ .side .resize{display:none}.rail button{min-height:33px}.titlebar .actions{gap:2px}
+ .tabstrip button[data-a=tabs]{display:none}
+}
+@container page (max-width:750px){
+ .content{padding:27px 23px}.wsrow{gap:10px}.wsrow time{width:80px}.wsrow .layoutmark{display:none}.wsrow .mini{min-width:0}.installitem{gap:8px}
+}
+@container page (max-width:560px){
+ .wsrow time,.wsrow .mini,.installitem .usage{display:none}.wsrow{gap:9px;min-height:64px}
+ .pageheading h1{font-size:19px}.pageheading button{padding:0 8px;font-size:12px}
+ .workspacefoot{flex-wrap:wrap;gap:3px}.content{padding:19px 15px}.wsrow .sigil{width:32px;height:32px}.wstools button{font-size:11.5px;padding:0 4px}
+ .wsname b{font-size:13px}.wsname small{font-size:11px}.wsrow .bar{gap:0}.installitem>.grow .row{flex-wrap:wrap}
+}
+@container panel (max-width:640px){
+ .terminal{padding:13px 14px;font-size:13px!important}.toptools{padding:4px 6px;gap:2px}.toptools button{padding:0 5px}.toptools .ico{width:25px;padding:0}
+ .webnav{padding:8px}.webarticle{padding:21px 0}.webtools .extension{display:none}
+ .inspect{width:min(208px,90%);position:absolute;right:0;top:68px;bottom:0;z-index:3;box-shadow:var(--shadow)}
+ .codearea .gutter{min-width:30px;padding-right:6px}.codearea .paint,.codearea .editinput{padding:13px 9px}.codearea{font-size:min(13px,var(--fs))}
+ .ftptasks{min-height:85px}.ftpbody{flex-direction:column}.filepart+.filepart{border-left:0;border-top:1px solid var(--stroke)}
+ .editparts{flex-direction:column}.webarticle table{white-space:normal}.agentbox{padding:9px}.result td,.result th{padding:4px 8px}
+}
+@container panel (max-width:390px){
+ .toptools{scrollbar-width:none}.toptools .sep{display:none}.webtools .ico[data-a=webforward]{display:none}
+ .dbpath{font-size:11px}.dbpath small{display:none}.webnav{gap:2px}.webarticle{font-size:.96em}
+}
+@media(max-width:650px){
+ #modal{padding:8px}.setlayout{display:flex;flex-direction:column;height:70vh;min-height:220px}
+ .setnav.tree{display:flex;flex-direction:row;overflow-x:auto;flex:none;padding:6px}.setnav.tree button{width:auto;min-height:30px}
+ .setbody{padding:12px 14px}.setbody .item{flex-wrap:wrap;gap:7px}.setbody .item>.grow{min-width:100px}
+ .dhead,.dfoot{padding:10px 12px}.dbody{padding:13px}.dfoot{flex-wrap:wrap}.dfoot button{min-width:0}.dialog{max-height:95vh}
+ .scenegrid{grid-template-columns:1fr}.item .sigil.big{width:34px;height:34px}.item{gap:7px}.item small{font-size:11px}
+ .two{grid-template-columns:1fr}.usage{display:none}.setbody .segment button{padding:0 6px}
+}
+@media(max-height:560px){.rail{gap:2px}.rail button.logo{margin:0 0 2px}.rail button{height:27px}.dialog{max-height:93vh}.setlayout{height:55vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@container win (max-width:900px){
+ .titlebar .review{font-size:0;gap:0;padding:0 6px}
+ .titlebar .actions .ico{width:26px}
+}
+@container win (max-width:540px){
+ .titlebar .review{width:24px;padding:0}
+ .titlebar .actions button[data-a="theme"]{display:none}
+ .titlebar .ws-title{left:39%;max-width:43%}
+ .titlebar .actions{gap:1px}
+ .titlebar nav button{padding:0 6px}
+}
+@container panel (max-width:450px){
+ .codearea .gutter{min-width:31px}
+ .toptools button[data-a=outline],.toptools button[data-a=redo]{display:none}
+ .toptools button[data-a=editmenu]{margin-left:auto}
+ .address{padding-left:2px}
+ .webtools button[data-a=webrefresh]{display:none}
+}
