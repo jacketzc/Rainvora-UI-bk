@@ -1,0 +1,63 @@
+{
+  "name": "Rainvora",
+  "version": "R2",
+  "pngSizes": [
+    16,
+    20,
+    24,
+    28,
+    31,
+    32,
+    40,
+    48,
+    64,
+    96,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "tools": {
+    "ssh": {
+      "name": "终端",
+      "en": "Hoptern",
+      "color": "#263D50",
+      "svg": "svg/ssh.svg",
+      "svgUpTo20": "svg/ssh.svg",
+      "png": "png/ssh/{size}.png",
+      "ico": "ico/ssh.ico",
+      "source": "https://github.com/jacketzc/Hoptern/blob/main/assets/brand/hoptern.svg",
+      "gitBlob": "4ba069b80ee2c2ffd0b229c6a20e7b30519d9aa9"
+    },
+    "web": {
+      "name": "浏览器",
+      "en": "Browser",
+      "color": "#224C98",
+      "svg": "svg/web.svg",
+      "svgUpTo20": "svg/web.svg",
+      "png": "png/web/{size}.png",
+      "ico": "ico/web.ico",
+      "source": "Rainvora"
+    },
+    "edit": {
+      "name": "文本编辑器",
+      "en": "Text Editor",
+      "color": "#914321",
+      "svg": "svg/edit.svg",
+      "svgUpTo20": "svg/edit.svg",
+      "png": "png/edit/{size}.png",
+      "ico": "ico/edit.ico",
+      "source": "Rainvora"
+    },
+    "db": {
+      "name": "数据库",
+      "en": "Database",
+      "color": "#5B3256",
+      "svg": "svg/db.svg",
+      "svgUpTo20": "svg/db.svg",
+      "png": "png/db/{size}.png",
+      "ico": "ico/db.ico",
+      "source": "Rainvora"
+    }
+  }
+}

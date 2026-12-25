@@ -21,7 +21,7 @@ $('#filepick').onchange=async e=>{
  if(!rows.length||rows.some(r=>r.length!==n))throw Error()
  return ask('导入预览',`导入 ${rows.length} 行示例数据到 ${name}。\n首行　${rows[0].join('  ')}`,()=>{S.rows[name].push(...rows);render()},'导入')
  }else if(use==='ws')importWS(JSON.parse(body))
- else{let data=JSON.parse(body);if(![profileFormat,'aio-profiles'].includes(data.format))throw Error()
+ else{let data=JSON.parse(body);if(![profileFormat,'rainbow-profiles','aio-profiles'].includes(data.format))throw Error()
  for(let p of data.list.slice(0,60))S.profiles.push({id:uid(),tool:'ssh',name:String(p.name),host:String(p.host),user:String(p.user),port:Number(p.port)||22,cat:'导入连接',mode:0})
  dismiss();render();toast('已导入，Agent 访问默认关闭')}
  }
@@ -112,7 +112,7 @@ function perform(action,el,ev){
  case 'updateall':['app',...tools.filter(k=>S.installed[k])].forEach(updateTool);dismiss();toast('已模拟更新，使用中的工具将在空闲后更新');break
  case 'reset':return ask('恢复初始状态','清除本地模拟数据与布局，保留评审意见？',()=>{S=seed();render()},'恢复',true)
  case 'copyselection':return copyText(String(getSelection())||t?.body||t?.sql||t?.title||'')
- case 'about':return modal(appName+' · UI 评审 R1',`<div class="stack"><div class="row"><span class="brand sigil big">${mark('home',29)}</span><div><h3>第七批 · 交互评审项目</h3><small>离线交互原型　/　模拟数据</small></div></div>${hint('所有主机、网页、数据库和 Agent 调用均为本地模拟。请勿使用真实凭据或敏感数据。文件与意见保存在浏览器本地。')}<small>界面图标采用 Lucide，授权文本见项目 assets 目录及 HTML 源码。</small></div>`,btn('review','联合评审','','primary'))
+ case 'about':return modal(appName+' · UI 评审 R1',`<div class="stack">${brandLogo()}<div><h3>第七批 · 交互评审项目</h3><small>离线交互原型　/　模拟数据</small></div>${hint('所有主机、网页、数据库和 Agent 调用均为本地模拟。请勿使用真实凭据或敏感数据。文件与意见保存在浏览器本地。')}<small>Rainvora 主标 R3 · 工具图标 R2。操作图标采用 Lucide，授权文本见项目 assets 目录及 HTML 源码。</small></div>`,btn('review','联合评审','','primary'))
  case 'shortcuts':return shortcuts()
  case 'review':return review(b===undefined?topic:b)
  case 'vote':(feedback[topic]??={}).result=b;persist(noteKey,feedback);return review()

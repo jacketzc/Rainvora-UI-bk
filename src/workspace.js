@@ -137,7 +137,7 @@ function exportWS(id){
  download('workspace-'+id+'.json',JSON.stringify({format:workspaceFormat,name:x.name,color:x.color,ico:x.ico,mix:x.mix,mode:x.mode,windows},null,2),'application/json');toast('布局已导出，不包含文档正文、登录状态及授权')
 }
 function importWS(data){
- if(![workspaceFormat,'AIO-UI-1'].includes(data.format)||!data.windows?.length)throw Error()
+ if(![workspaceFormat,'Rainbow-UI-1','AIO-UI-1'].includes(data.format)||!data.windows?.length)throw Error()
  const x=layout(String(data.name||'导入工作空间').slice(0,80)+' · 导入',colors.includes(data.color)?data.color:colors[0],wsIcons.includes(data.ico)?data.ico:wsIcons[0],[],[],false,now())
  x.mix=data.mix?Object.fromEntries(tools.map(t=>[t,[1,2].includes(data.mix[t])?data.mix[t]:0])):null;x.mode=['A','B'].includes(data.mode)?data.mode:''
  x.live=data.windows.slice(0,8).map((y,i)=>{

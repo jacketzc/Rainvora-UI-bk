@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="816" height="212" viewBox="0 0 816 212" role="img" aria-label="Rainvora">
+<g transform="translate(0 0) scale(3.3125)">
+<rect width="64" height="64" rx="13" fill="#22254D"/>
+<path fill="#FFB948" d="M14 46.3333 19 32 39 38Z"/>
+<path fill="#D2B6D2" d="M17 34.5 23 24 30 25.5 39 38Z"/>
+<path fill="#73BFFF" d="M10 54V31L22 20 56 10 44 25 22 31Z"/>
+<path fill="#A2D5DC" d="M10 31H22L10 54Z"/>
+</g>
+<g transform="translate(256 155) scale(1)">
+<g fill-rule="evenodd">
+<path id="letter-1" fill="#263D50" transform="translate(0 0)" d="M0 0V-100H41C64 -100 80 -87 80 -67C80 -52 72 -41 58 -36L82 0H56L35 -34H22V0ZM22 -52H40C51 -52 57 -58 57 -66.5C57 -76 51 -81.5 40 -81.5H22Z"/>
+<path id="letter-2" fill="#224C98" transform="translate(86 0)" d="M36 -76C16 -76 5 -67 2 -56L20 -51C23 -57 28 -59 35 -59C44 -59 48 -55 48 -48V-46H32C13 -46 0 -38 0 -22C0 -7 11 1.5 27 1.5C37 1.5 44 -2.5 49 -8V0H70V-47C70 -66 57 -76 36 -76ZM48 -32V-29C48 -20 41 -14.5 32 -14.5C25 -14.5 21 -18 21 -23C21 -29 26 -32 34 -32Z"/>
+<path id="letter-3" fill="#5B3256" transform="translate(166 0)" d="M0 -74.5H22V0H0ZM-1 -93.5A12 11.6 0 1 0 23 -93.5A12 11.6 0 1 0 -1 -93.5Z"/>
+<path id="letter-4" fill="#914321" transform="translate(199 0)" d="M0 0V-74.5H21V-64C26 -72 34 -76 44 -76C62 -76 72 -64 72 -45V0H50V-41C50 -52 45 -57 36 -57C27 -57 22 -51 22 -41V0Z"/>
+<path id="letter-5" fill="#0E142F" transform="translate(272 0)" d="M0 -74.5H23L41 -26 59 -74.5H82L52 0H30Z"/>
+<path id="letter-6" fill="#0E142F" transform="translate(355 0)" d="M0 -37.25C0 -59.5 17 -76 39.5 -76S79 -59.5 79 -37.25S62 1.5 39.5 1.5S0 -15 0 -37.25ZM22 -37.25C22 -25 29 -17 39.5 -17S57 -25 57 -37.25S50 -57.5 39.5 -57.5S22 -49.5 22 -37.25Z"/>
+<path id="letter-7" fill="#0E142F" transform="translate(441 0)" d="M0 0V-74.5H21V-63C26 -72 34 -77 46 -76V-55.5C30 -57 22 -50 22 -36V0Z"/>
+<path id="letter-8" fill="#0E142F" transform="translate(490 0)" d="M36 -76C16 -76 5 -67 2 -56L20 -51C23 -57 28 -59 35 -59C44 -59 48 -55 48 -48V-46H32C13 -46 0 -38 0 -22C0 -7 11 1.5 27 1.5C37 1.5 44 -2.5 49 -8V0H70V-47C70 -66 57 -76 36 -76ZM48 -32V-29C48 -20 41 -14.5 32 -14.5C25 -14.5 21 -18 21 -23C21 -29 26 -32 34 -32Z"/>
+</g>
+</g>
+</svg>

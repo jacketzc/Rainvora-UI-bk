@@ -8,7 +8,7 @@ function form(values){submit(D.form,values)}
 fresh()
 click('launcher');check($$('.launch .menuitem').length===9,'logo switcher')
 click('tool:ssh',$('#float'));check(win().tool==='ssh'&&$('.toolhome'),'terminal home')
-click('launcher');click('tool:home',$('#float'));check($('.wsrow')&&document.title==='Rainbow · 工作空间'&&$('.ws-title').textContent.trim()==='Rainbow','Rainbow home')
+click('launcher');click('tool:home',$('#float'));check($('.wsrow')&&document.title==='Rainvora · 工作空间'&&$('.ws-title').textContent.trim()==='Rainvora','Rainvora home')
 $('.wsrow').click()
 let w1=win(),id=w1.wid,t0=w1.tabs[0],t1=w1.tabs[1],e1=w1.tabs[2],web1=w1.tabs[3]
 check(w1.panes.length===2&&$$('.tab').length===5,'mixed workspace')
@@ -93,7 +93,7 @@ let archive
 download=(name,data,type)=>{archive={name,data,type}}
 exportWS(selectedWS.id)
 const dataOut=JSON.parse(archive.data)
-check(dataOut.format==='Rainbow-UI-1'&&dataOut.windows.length===2&&!dataOut.windows[0].child&&dataOut.windows[1].child,'export keeps main window first')
+check(dataOut.format==='Rainvora-UI-1'&&dataOut.windows.length===2&&!dataOut.windows[0].child&&dataOut.windows[1].child,'export keeps main window first')
 check(!archive.data.includes('SELECT')&&!archive.data.includes('Ubuntu 24')&&!archive.data.includes('login'),'layout excludes SQL, session output and login')
 importWS(dataOut)
 check(ws().id!==selectedWS.id&&siblings().length===2,'reimport as a separate workspace')
@@ -115,5 +115,5 @@ note.value='R1 复审记录测试'
 note.dispatchEvent(new window.Event('input',{bubbles:true}))
 click('vote:需修改')
 click('exportnotes')
-check(archive.name==='Rainbow-UI-Review-R1.md'&&archive.data.startsWith('# Rainbow · ')&&archive.data.includes('R1 复审记录测试')&&archive.data.includes('7.9')&&archive.data.includes('需修改'),'export review contains all topics and written feedback')
+check(archive.name==='Rainvora-UI-Review-R1.md'&&archive.data.startsWith('# Rainvora · ')&&archive.data.includes('R1 复审记录测试')&&archive.data.includes('7.9')&&archive.data.includes('需修改'),'export review contains all topics and written feedback')
 console.log('Done',passes)

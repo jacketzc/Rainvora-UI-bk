@@ -4,12 +4,13 @@ const section=w=>w.sections[w.tool]||rails[w.tool][0][0]
 const showSide=w=>w.side[w.tool]??(innerWidth>540&&w.tool!=='web'&&!(w.floating&&w.width<690))
 function railView(w){
  let tool=w.tool
- return `<div class="rail"><button class="logo" data-a="launcher" aria-label="切换工具" title="${toolname(tool)} · 切换工具" style="--lc:${vs[tool][3]}">${mark(tool,tool==='home'?25:20)}</button>
+ return `<div class="rail"><button class="logo" data-a="launcher" aria-expanded="false" aria-label="${toolname(tool)} · 切换工具" title="${toolname(tool)} · 切换工具">${trIcon(tool,31)}</button>
  ${rails[tool].filter(([k])=>k!=='ext'||S.edition==='full').map(([k,i,l])=>ib('rail:'+k,i,l,section(w)===k&&(tool==='home'||showSide(w))?'sel':'',18)).join('')}
  ${spacer}${ib('settings:'+ (tool==='home'?'general':tool),'settings',tool==='home'?'全局设置':toolname(tool)+'设置','',18)}</div>`
 }
 function launcher(anchor){
- let w=win();const link=(t)=>`<button class="menuitem ${w.tool===t?'sel':''}" data-a="tool:${t}">${t==='home'?'<span class="brand sigil">'+mark(t,22)+'</span>':tsig(t)}<span><b>${toolname(t)}</b>${t==='home'?'<small>'+esc(ws()?.name||'工作空间主页')+'</small>':''}</span>${spacer}${w.tool===t?ic('check',15):''}</button>`
+ anchor.setAttribute('aria-expanded','true')
+ let w=win();const link=(t)=>`<button class="menuitem ${w.tool===t?'sel':''}" data-a="tool:${t}">${tsig(t)}<span><b>${toolname(t)}</b>${t==='home'?'<small>'+esc(ws()?.name||'工作空间主页')+'</small>':''}</span>${spacer}${w.tool===t?ic('check',15):''}</button>`
  pop(anchor,link('home')+'<hr>'+tools.filter(t=>S.installed[t]).map(link).join('')+menuHTML(['-',['savews','保存工作空间','save'],['wslist','打开工作空间','folder-open'],'-',['center','工具中心','blocks'],['settings:general','全局设置','settings']]),'popover launch')
 }
 function workspaceMenu(w){
@@ -24,7 +25,7 @@ function mainMenu(k,el){
  file:[...createEntries(w),'-',['newwin','新建窗口','app-window'],t&&['close:'+t.id,'关闭标签页','x'],['closewindow','关闭窗口','log-out']],
  edit:[['copyselection','复制选中内容','copy'],S.installed.edit&&['openfile','打开文件','folder-open'],t?.kind==='doc'&&['find','查找与替换','search','Ctrl F'],t?.kind==='doc'&&['docsave','保存文件','save','Ctrl S'],['settings:'+w.tool,'当前工具设置','settings']],
  view:[['side',showSide(w)?'隐藏侧边栏':'显示侧边栏','panel-left','Ctrl B'],['theme','切换深浅主题','sun-moon'],['scale:up','放大','zoom-in'],['scale:down','缩小','zoom-out'],['scale:reset','实际大小','scan'],w.panes.length>1&&['unsplit','结束分屏','square'],['tabs','所有标签','panels-top-left'],['windows','窗口列表','app-window']],
- tools:[...tools.filter(t=>S.installed[t]).map(t=>['tool:'+t,toolname(t),vs[t][1]]),'-',['tasks','后台任务','list-checks'],['center','工具中心','blocks'],['settings:general','全局设置','settings']],
+ tools:[...tools.filter(t=>S.installed[t]).map(t=>['tool:'+t,toolname(t)]),'-',['tasks','后台任务','list-checks'],['center','工具中心','blocks'],['settings:general','全局设置','settings']],
  help:[['review','第七批 · 联合评审','clipboard-check','F1'],['shortcuts','快捷键与操作说明','keyboard'],['first','首次安装体验','package-open'],['checkall','检查更新','refresh-cw'],['about','关于 '+appName,'info']],
  workspace:workspaceMenu(w),
  ssh:[['local','本地 Shell','terminal'],['profile:ssh','新建连接','plus'],['sftp','文件传输','arrow-down-up'],['ports','端口映射','network'],['profiles','连接导入与导出','folder-sync']],
@@ -36,8 +37,9 @@ function mainMenu(k,el){
 }
 function titlebar(w){
  const x=ws(w),tool=w.tool
+ const homeTitle=!x&&!w.sampleLabel&&tool==='home'&&!w.child
  return `<header class="titlebar"><nav>${[['file','文件'],...(tool==='home'?[['workspace','工作空间']]:[['edit','编辑']]),['view','视图'],...(tool==='home'?[]:[[tool==='edit'?'edittool':tool,toolname(tool)]]),['tools','工具'],['help','帮助']].map(([k,l])=>btn('menu:'+k,l)).join('')}</nav>
- <button class="ws-title" data-a="wsmenu" title="工作空间操作"><span style="color:${x?.color||'var(--acc)'}">${ic(x?.ico||'layers',15)}</span><span class="truncate">${esc(x?.name||w.sampleLabel||toolname(tool))}${w.child?' · 附属窗口':''}</span>${ic('chevron-down',13)}</button>
+ <button class="ws-title" data-a="wsmenu" title="工作空间操作">${x?`<span style="color:${x.color}">${ic(x.ico,15)}</span>`:homeTitle?'':trIcon(tool)}<span class="truncate${homeTitle?' rv-wordmark':''}">${esc(x?.name||w.sampleLabel||toolname(tool))}${w.child?' · 附属窗口':''}</span>${ic('chevron-down',13)}</button>
  <div class="bar actions">${btn('review','联合评审','clipboard-check','review','第七批联合评审 · F1') }${ib('scenes','layout-grid','全部页面入口','',15)}${ib('theme',document.documentElement.dataset.theme==='dark'?'sun':'moon','切换深浅主题','',15)}${sep}${ib('mini','minus','最小化','',15)}${ib('maxwin',w.floating?'square':'copy',w.floating?'最大化':'还原窗口','',13)}${ib('closewindow','x','关闭窗口','x',16)}</div></header>`
 }
 function treeRow(a,i,l,on=false,extra='',cl='',attr=''){
@@ -51,7 +53,7 @@ function sideView(w){
  const part={home:homeSide,ssh:sshSide,web:webSide,edit:editSide,db:dbSide}[w.tool](w)
  return `<aside class="side" style="--sw:${w.widths[w.tool]|| (w.tool==='home'?219:236)}px">${part}<div class="resize" data-resize="side" title="拖动调整宽度"></div></aside>`
 }
-function tabIcon(t,n=15){return `<span style="color:${vs[t.tool][2]};display:inline-flex">${ic(t.private?'hat-glasses':names[t.kind],n)}</span>`}
+function tabIcon(t,n=15){return `<span style="color:${tabColors[t.tool]};display:inline-flex">${ic(t.private?'hat-glasses':names[t.kind],n)}</span>`}
 function tabbar(w){
  let seen=[]
  let items=visibleTabs(w).map(t=>{
@@ -97,7 +99,7 @@ function render(doSave=true){
  positions().forEach(el=>prev[pos(el)]=[el.scrollLeft,el.scrollTop])
  const wins=S.windows.filter(w=>!w.mini)
  let start=wins.findLastIndex(w=>!w.floating)
- $('#desktop').innerHTML=wins.length?wins.slice(Math.max(start,0)).map(drawWindow).join(''):`<div class="desk-empty"><span class="brand sigil big">${mark('home',33)}</span>${appName} ${btn('newwin','打开新窗口','app-window','edge')}</div>`
+ $('#desktop').innerHTML=wins.length?wins.slice(Math.max(start,0)).map(drawWindow).join(''):`<div class="desk-empty">${brandLogo()} ${btn('newwin','打开新窗口','app-window','edge')}</div>`
  $('#tray').innerHTML=!wins.length?S.windows.map(w=>btn('window:'+w.id,ws(w)?.name||'临时窗口','app-window','edge')).join(''):''
  positions().forEach(el=>{let a=prev[pos(el)];if(a){el.scrollLeft=a[0];el.scrollTop=a[1]}})
  $$('.tabs .current').forEach(el=>el.scrollIntoView({block:'nearest',inline:'nearest'}))

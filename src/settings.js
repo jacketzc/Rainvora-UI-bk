@@ -13,7 +13,7 @@ function centerPage(){
  ${on?`<span class="${used?'green':'muted'} small usage">${used?'使用中':'未运行'}</span>${btn('tool:'+k,'打开','','edge') }${ib('installmenu:'+k,'ellipsis','管理'+toolname(k))}`:btn('install:'+k,'安装','download','edge')}</div>`}
  return `<div class="launchpage"><div class="content"><div class="pageheading"><h1>工具中心</h1>${btn('checkall','检查更新','refresh-cw','edge')}</div>
  ${[true,false].map(on=>tools.some(k=>S.installed[k]===on)?`<div class="sectionhead">${on?'已安装':'可安装'}</div>${tools.filter(k=>S.installed[k]===on).map(card).join('')}`:'').join('')}
- <div class="sectionhead">主程序</div><div class="item"><span class="sigil big brand">${mark('home',29)}</span><div class="grow"><b>${appName}</b><br><small>v${S.versions.app}　·　工作空间与窗口管理</small></div>${btn('first','体验首次安装','package-open','edge')}</div>
+ <div class="sectionhead">主程序</div><div class="item">${tsig('home',true)}<div class="grow"><b>${appName}</b><br><small>v${S.versions.app}　·　工作空间与窗口管理</small></div>${btn('first','体验首次安装','package-open','edge')}</div>
  <p class="section small">本页模拟安装、停止与更新，未下载任何系统组件。</p></div></div>`
 }
 function installMenu(k,el){
@@ -53,7 +53,7 @@ function settings(k='general'){
  if(k==='home')k='general'
  if(k==='workspace'&&!ws())return toast('请先创建或打开工作空间')
  if(!['general','mix','workspace'].includes(k)&&!S.installed[k])k='general'
- let cfg=S.settings[k],x=ws(),nav=[['general','常规','settings-2'],['mix','标签栏','panels-top-left'],...(x?[['workspace','工作空间',x.ico]]:[]),...tools.filter(t=>S.installed[t]).map(t=>[t,toolname(t),vs[t][1]])]
+ let cfg=S.settings[k],x=ws(),nav=[['general','常规','settings-2'],['mix','标签栏','panels-top-left'],...(x?[['workspace','工作空间',x.ico]]:[]),...tools.filter(t=>S.installed[t]).map(t=>[t,toolname(t),trIcon(t)])]
  const chooseSet=(l,d,n,data)=>line(l,d,choose('set:'+k+':'+n,data,cfg[n],l))
  const check=(l,d,n)=>line(l,d,toggle('set:'+k+':'+n,cfg[n],l))
  let body=''

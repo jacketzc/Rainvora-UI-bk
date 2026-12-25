@@ -4,24 +4,25 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const cp=o=>JSON.parse(JSON.stringify(o)), uid=()=>Math.random().toString(36).slice(2,11)
 const now=()=>new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})
 const stamp=()=>new Date().toLocaleDateString('zh-CN')+' '+now()
-const appName='Rainbow'
-const vs={home:[appName,'layers','var(--acc)','#365b91'],ssh:['终端','square-terminal','var(--green)','#26795e'],web:['浏览器','globe','var(--acc)','#376ac3'],edit:['文本编辑器','file-code-2','var(--amber)','#b57022'],db:['数据库','database','var(--violet)','#7958bb']}
-const tools=['ssh','web','edit','db'], toolname=x=>vs[x][0]
+const appName='Rainvora'
+const toolNames={home:appName,ssh:'终端',web:'浏览器',edit:'文本编辑器',db:'数据库'}
+const tabColors={ssh:'var(--green)',web:'var(--acc)',edit:'var(--amber)',db:'var(--violet)'}
+const tools=['ssh','web','edit','db'], toolname=x=>toolNames[x]
 const purposes={ssh:'SSH、本地 Shell、SFTP 与端口映射',web:'网页、书签、历史记录与下载',edit:'轻量文本编辑、查找替换与比较',db:'对象管理、SQL 查询与数据编辑'}
 const colors=['#3975c9','#269074','#8b65c2','#ca8131','#ca5163','#4b899d','#637188']
 const wsIcons=['folder-code','server','boxes','database','cloud','layers','globe','flask-conical','terminal','briefcase-business']
 const modes=['禁止访问','仅前台','仅后台','前台和后台']
 const flags=['独立','共享栏 1','共享栏 2']
 const names={term:'terminal',local:'square-terminal',sftp:'folder-sync',ports:'network',web:'globe',doc:'file-code-2',sql:'database',table:'table-2',design:'panels-top-left'}
-const key='rainbow-review-7.1.2', noteKey='rainbow-notes-7'
-const workspaceFormat='Rainbow-UI-1', profileFormat='rainbow-profiles'
-// Accept pre-rename R1 data. New saves and exports use Rainbow identifiers.
-const feedback=read(noteKey,null)||read('aio-notes-7',{})
+const key='rainvora-review-7.1.2', noteKey='rainvora-notes-7'
+const workspaceFormat='Rainvora-UI-1', profileFormat='rainvora-profiles'
+// Accept pre-rename R1 data. New saves and exports use Rainvora identifiers.
+const feedback=read(noteKey,null)||read('rainbow-notes-7',null)||read('aio-notes-7',{})
 const ic=(k,n=16)=>`<svg class="i" width="${n}" height="${n}" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" data-icon="${esc(k)}">${glyphs[k]||glyphs.circle}</svg>`
-const mark=(k,n=18)=>k==='home'?`<svg width="${n}" height="${n}" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10 16 3l13 7-13 7z" fill="#f3faff"/><path d="m3 14 13 7 13-7v5l-13 7-13-7z" fill="#95e6e4"/><path d="m3 22 13 7 13-7" fill="none" stroke="#a0c8ff" stroke-width="2.2" stroke-linejoin="round"/></svg>`:ic(vs[k][1],n)
+const brandLogo=()=>`<span class="rv-logo">${appName}</span>`
 const sig=(i,c,big=false)=>`<span class="sigil tone ${big?'big':''}" style="--c:${c}">${ic(i,big?23:18)}</span>`
-const tsig=(k,b=false)=>sig(vs[k][1],vs[k][2],b)
-const trIcon=(k,n=16)=>`<span style="color:${vs[k][2]};display:inline-flex">${ic(vs[k][1],n)}</span>`
+const tsig=(k,b=false)=>`<span class="sigil ${b?'big':''}">${trIcon(k,0)}</span>`
+const trIcon=(k,n=16)=>`<span class="rv-icon" data-app="${esc(k)}" aria-hidden="true"${n?` style="width:${n}px;height:${n}px"`:''}></span>`
 const btn=(action,label,icon='',cl='',title='',attr='')=>`<button type="button" data-a="${esc(action)}" class="${cl}" ${title?`title="${esc(title)}" aria-label="${esc(title)}"`:''} ${attr}>${icon?ic(icon):''}${esc(label)}</button>`
 const ib=(a,i,title,cl='',n=16,attr='')=>`<button type="button" data-a="${esc(a)}" class="ico ${cl}" title="${esc(title)}" aria-label="${esc(title)}" ${attr}>${ic(i,n)}</button>`
 const opt=(vals,val)=>vals.map((x,i)=>{let [v,t]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(t)}</option>`}).join('')
@@ -92,7 +93,7 @@ function seed(){
  workspaces:wss,windows:[blankWin()],tasks:[],files:{...samples},remote:{dev:{...samples}},forwards:[{id:'demo',name:'订单接口',rid:'dev',local:'18080',remote:'127.0.0.1:8080',type:'本地转发'}],
  schema:cp(tableDefs),rows:records(),savedSQL:[{id:'pending',name:'待处理订单',sql:sqlSample}],web:{book:[0,1,2,3].map(i=>webPages[i][0]),visits:[webPages[1][0],webPages[2][0]],login:false,plugins:{'页面翻译':true,'专注阅读':false,'段落高亮':false},cookies:true},shortcuts:{},sort:'recent'}
 }
-let S=read(key,null)||read('aio-review-7.1.2',null)||seed(), D=null, lastMenu=null, toastTimer, dragItem, resizing, timerSave
+let S=read(key,null)||read('rainbow-review-7.1.2',null)||read('aio-review-7.1.2',null)||seed(), D=null, lastMenu=null, toastTimer, dragItem, resizing, timerSave
 const win=()=>[...S.windows].reverse().find(w=>!w.mini)||S.windows.at(-1)
 const ws=(w=win())=>S.workspaces.find(x=>x.id===w?.wid)
 const tid=(id,w=win())=>w?.tabs.find(t=>t.id===id)
@@ -122,7 +123,10 @@ function dismiss(){
  if(modalOrigin?.isConnected)modalOrigin.focus?.({preventScroll:true})
  modalOrigin=null
 }
-function closeMenu(){$('#float').innerHTML='';lastMenu=null}
+function closeMenu(){
+ if(lastMenu?.dataset?.a==='launcher')lastMenu.setAttribute('aria-expanded','false')
+ $('#float').innerHTML='';lastMenu=null
+}
 function modal(title,body,footer='',width=475,form='',pad=true){
  if(!D)modalOrigin=document.activeElement
  closeMenu();D={title,form}
@@ -135,7 +139,7 @@ const foot=(label='保存',extra='')=>extra+spacer+btn('dismiss','取消','','ed
 let onConfirm
 function ask(title,desc,go,yes='确认',danger=false){onConfirm=go;modal(title,`<div style="white-space:pre-wrap">${esc(desc)}</div>`,btn('dismiss','取消','','edge')+btn('yes',yes,'',danger?'danger':'primary'),427)}
 function askText(title,label,value,go){onConfirm=go;modal(title,field(label,'value',value).replace('<input ','<input autofocus required '),foot('确定'),410,'text')}
-function menuHTML(entries){return entries.filter(Boolean).map(r=>typeof r==='string'?r==='-'?'<hr>':`<div class="menulabel">${esc(r)}</div>`:`<button type="button" data-a="${esc(r[0])}" class="menuitem ${r[4]||''}">${r[2]?ic(r[2],15):''}<span class="truncate">${esc(r[1])}</span>${r[3]?`<kbd>${esc(r[3])}</kbd>`:''}</button>`).join('')}
+function menuHTML(entries){return entries.filter(Boolean).map(r=>typeof r==='string'?r==='-'?'<hr>':`<div class="menulabel">${esc(r)}</div>`:`<button type="button" data-a="${esc(r[0])}" class="menuitem ${r[4]||''}">${r[0].startsWith('tool:')?trIcon(r[0].slice(5)):r[2]?ic(r[2],15):''}<span class="truncate">${esc(r[1])}</span>${r[3]?`<kbd>${esc(r[3])}</kbd>`:''}</button>`).join('')}
 function pop(anchor,entries,cls='menu'){
  const b=anchor?.getBoundingClientRect?anchor.getBoundingClientRect():anchor||{left:innerWidth/2,bottom:innerHeight/2}
  const f=$('#float');f.innerHTML=`<div class="${cls}">${Array.isArray(entries)?menuHTML(entries):entries}</div>`

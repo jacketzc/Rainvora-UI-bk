@@ -1,0 +1,71 @@
+{
+  "indigo": "#22254D",
+  "ink": "#0E142F",
+  "white": "#FFFFFF",
+  "slots": [
+    {
+      "position": 1,
+      "letter": "R",
+      "tool": "ssh",
+      "facet": "stem",
+      "onLight": "#263D50",
+      "onDark": "#A2D5DC"
+    },
+    {
+      "position": 2,
+      "letter": "a",
+      "tool": "web",
+      "facet": "wing",
+      "onLight": "#224C98",
+      "onDark": "#73BFFF"
+    },
+    {
+      "position": 3,
+      "letter": "i",
+      "tool": "db",
+      "facet": "fold",
+      "onLight": "#5B3256",
+      "onDark": "#D2B6D2"
+    },
+    {
+      "position": 4,
+      "letter": "n",
+      "tool": "edit",
+      "facet": "underside",
+      "onLight": "#914321",
+      "onDark": "#FFB948"
+    },
+    {
+      "position": 5,
+      "letter": "v",
+      "tool": null,
+      "facet": null,
+      "onLight": "#0E142F",
+      "onDark": "#FFFFFF"
+    },
+    {
+      "position": 6,
+      "letter": "o",
+      "tool": null,
+      "facet": null,
+      "onLight": "#0E142F",
+      "onDark": "#FFFFFF"
+    },
+    {
+      "position": 7,
+      "letter": "r",
+      "tool": null,
+      "facet": null,
+      "onLight": "#0E142F",
+      "onDark": "#FFFFFF"
+    },
+    {
+      "position": 8,
+      "letter": "a",
+      "tool": null,
+      "facet": null,
+      "onLight": "#0E142F",
+      "onDark": "#FFFFFF"
+    }
+  ]
+}
